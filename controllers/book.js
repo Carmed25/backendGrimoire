@@ -160,6 +160,10 @@ exports.notationBook = async (req, res, next) => {
     try{
         const { rating } = req.body;
         const bookId = req.params.id;
+        //vérification de la note:
+        if (typeof rating !=='number' || rating < 0 || rating >5){
+            return res.status(400).json({message:"la note doit être comprise entre 0 et 5."});
+        }
         if (!bookId){
             return res.status(400).json({message:' Id livre non trouvé!'})
         }
